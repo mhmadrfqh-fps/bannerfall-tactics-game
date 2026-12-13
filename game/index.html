@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bannerfall Tactics — Turn-Based Grid Battles</title>
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-flag" aria-hidden="true"></span>
+      <div>
+        <h1>Bannerfall Tactics</h1>
+        <p id="level-line">Level 1 · The Sunken Ford</p>
+      </div>
+    </div>
+    <div id="phase-box">
+      <span id="phase-banner">PLAYER PHASE</span>
+      <span id="turn-line">Turn 1 · Score 0</span>
+    </div>
+    <div id="top-buttons">
+      <button id="btn-help" type="button">? How to play</button>
+      <button id="btn-sound" type="button">Sound: on</button>
+      <button id="btn-restart" type="button">Restart level</button>
+      <button id="btn-end" type="button" class="primary">End turn (E) &#9654;</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="768" height="576" aria-label="Tactics board"></canvas>
+      <div id="objective-bar">
+        <strong>Objective:</strong> <span id="objective-text">Defeat every enemy banner.</span>
+        <span id="army-counts"></span>
+      </div>
+      <div id="log-line" aria-live="polite">Select a blue unit. Blue tiles are its move range, orange tiles its attack range.</div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="order-panel">
+        <h2>Turn order <span class="hint">by speed</span></h2>
+        <div id="turn-order"></div>
+      </section>
+
+      <section class="panel" id="unit-panel">
+        <h2 id="unit-title">No unit selected</h2>
+        <div id="unit-body">Click a unit, or press Tab to cycle your squad. Hover any tile to inspect its terrain.</div>
+      </section>
+
+      <section class="panel" id="preview-panel">
+        <h2>Damage preview</h2>
+        <div id="preview-body">Move next to an enemy, then hover it: exact damage, hit chance, crit and counterattack appear here before you commit.</div>
+      </section>
+
+      <section class="panel" id="terrain-panel">
+        <h2>Terrain</h2>
+        <ul id="terrain-legend">
+          <li><i class="sw forest"></i><b>Forest</b> +2 DEF, attackers −20% hit, move cost 2</li>
+          <li><i class="sw hill"></i><b>Hill</b> +2 ATK, +1 range for ranged, move cost 2</li>
+          <li><i class="sw water"></i><b>River</b> impassable — cross at the bridge</li>
+          <li><i class="sw bridge"></i><b>Bridge</b> chokepoint: hold it with your Knight</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="helpbar">
+    <span><b>Mouse</b> select · move · attack</span>
+    <span><b>Arrows/WASD</b> cursor</span>
+    <span><b>Enter</b> confirm</span>
+    <span><b>Tab</b> next unit</span>
+    <span><b>Esc</b> cancel</span>
+    <span><b>E</b> end turn</span>
+    <span class="combo">Combos: Lancer charge + Cleric heal · Mage splash softens groups · Archer on a hill outranges everyone</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Victory</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-stats"></div>
+      <button id="overlay-button" type="button" class="primary">Next level &#9654;</button>
+    </div>
+  </div>
+
+  <div id="help-modal" hidden>
+    <div id="help-card">
+      <h2>How to play Bannerfall Tactics</h2>
+      <p>Raise your banner over three battlefields. Each turn, every one of your five heroes may <b>move once and act once</b> (attack, heal, or wait), then the enemy force answers with its own phase.</p>
+      <ul>
+        <li><b>Knight</b> — armoured melee wall. Enemies next to him hit 10% worse (Guard aura).</li>
+        <li><b>Archer</b> — range 2–3, high crit. Cannot shoot adjacent foes; park her on hills.</li>
+        <li><b>Mage</b> — range 1–2 fireball that splashes half damage onto neighbours.</li>
+        <li><b>Cleric</b> — heals an ally for 14 at range 1–2, or smites for light damage.</li>
+        <li><b>Lancer</b> — move 6; moving 3+ tiles before striking adds charge damage.</li>
+      </ul>
+      <p>Forest gives cover, hills give power and range, rivers block everyone. Watch the <b>damage preview</b>: it shows hit %, crit %, and the counterattack you will eat. Defenders counter at half strength if you stand inside their range. Win by wiping out the enemy banner; lose if your whole squad falls. Score rewards fast, clean wins.</p>
+      <button id="help-close" type="button" class="primary">To battle</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
